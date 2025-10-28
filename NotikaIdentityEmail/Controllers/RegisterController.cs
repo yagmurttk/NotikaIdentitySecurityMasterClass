@@ -42,7 +42,7 @@ namespace NotikaIdentityEmail.Controllers
 
                 MimeMessage mimeMessage = new MimeMessage();
 
-                MailboxAddress mailboxAddressFrom = new MailboxAddress("Admin", "yagmurrkeserr1@gmail.com"); //mailin kimden gideceğini yazdım
+                MailboxAddress mailboxAddressFrom = new MailboxAddress("Admin", "YOUR_EMAIL_ADDRESS_HERE"); //mailin kimden gideceğini yazdım
                 mimeMessage.From.Add(mailboxAddressFrom); //Ekledim
 
                 MailboxAddress mailboxAddressTo = new MailboxAddress("User", model.Email); //mailin kime gideceğini yazdım
@@ -55,8 +55,8 @@ namespace NotikaIdentityEmail.Controllers
                 mimeMessage.Subject = "Notika Identity Aktivasyon Kodu"; //Mailin konusu
 
                 SmtpClient client = new SmtpClient();
-                client.Connect("smtp.gmail.com", 587, false); //Bağlandım
-                client.Authenticate("yagmurrkeserr1@gmail.com", "rajy vcnj cvmx gnvz");
+                client.Connect("YOUR_SMTP_SERVER_HERE", 587, false); //Bağlandım
+                client.Authenticate("YOUR_EMAIL_ADDRESS_HERE", "YOUR_EMAIL_PASSWORD_HERE");
                 client.Send(mimeMessage);
                 client.Disconnect(true); //Bağlantıyı kapat
 
