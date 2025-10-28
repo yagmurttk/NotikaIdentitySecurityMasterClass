@@ -51,8 +51,8 @@ builder.Services.AddAuthentication(options =>
 // Google Authentication Konfigürasyonu
     .AddGoogle(GoogleDefaults.AuthenticationScheme, options =>
  {
-     options.ClientId = "515409500653-tpfu78h132v28cgm28dueeip2pb86j3l.apps.googleusercontent.com"; // Örnek Client ID
-     options.ClientSecret = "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"; // Örnek Client Secret
+     options.ClientId = "YOUR_GOOGLE_CLIENT_ID_HERE"; // Örnek Client ID
+     options.ClientSecret = "YOUR_GOOGLE_CLIENT_SECRET_HERE"; // Örnek Client Secret
      options.CallbackPath = "/signin-google"; // default zaten bu ama netlik için yazdık
  });
 

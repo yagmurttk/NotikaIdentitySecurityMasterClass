@@ -48,7 +48,7 @@ namespace NotikaIdentityEmail.Controllers
             //toxic bert
             using (var client = new HttpClient())
             {
-                var apiKey = Environment.GetEnvironmentVariable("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"); // "TOXIC_BERT_KEY"
+                var apiKey = Environment.GetEnvironmentVariable("TOXIC_BERT_KEY"); // "TOXIC_BERT_KEY"
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey); // API anahtarını başlığa ekle
 
                 try
@@ -60,7 +60,7 @@ namespace NotikaIdentityEmail.Controllers
 
                     var translateJson = JsonSerializer.Serialize(translateRequestBody); // JSON serileştirme
                     var translateContent = new StringContent(translateJson, Encoding.UTF8, "application/json"); // İçerik oluşturma
-                    var translateResponse = await client.PostAsync("https://api-inference.huggingface.co/models/Helsinki-NLP/opus-mt-tr-en", translateContent); // API'ye POST isteği gönderme
+                    var translateResponse = await client.PostAsync("YOUR-TOXIC-BERT-API-URL", translateContent); // API'ye POST isteği gönderme
                     var translateResponseString = await translateResponse.Content.ReadAsStringAsync(); // Yanıtı okuma
                     string englishText = comment.CommentDetail; // Varsayılan olarak orijinal metin
                     if (translateResponseString.TrimStart().StartsWith("[")) // Yanıtın geçerli olup olmadığını kontrol et
@@ -76,7 +76,7 @@ namespace NotikaIdentityEmail.Controllers
 
                     var toxicJson = JsonSerializer.Serialize(toxicRequestBody); // JSON serileştirme
                     var toxicContent = new StringContent(toxicJson, Encoding.UTF8, "application/json"); // İçerik oluşturma
-                    var toxicResponse = await client.PostAsync("https://api-inference.huggingface.co/models/Helsinki-NLP/opus-mt-tr-en", toxicContent); // API'ye POST isteği gönderme
+                    var toxicResponse = await client.PostAsync("YOUR-TOXIC-BERT-API-URL", toxicContent); // API'ye POST isteği gönderme
                     var toxicResponseString = await toxicResponse.Content.ReadAsStringAsync(); // Yanıtı okuma
 
                     if (toxicResponseString.TrimStart().StartsWith("[")) // Yanıtın geçerli olup olmadığını kontrol et
